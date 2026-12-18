@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>王者荣耀世界S2鱼类图鉴</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;background:#0f1923;color:#e8dcc7;padding:20px}
+h1{color:#f0c05a;text-align:center}
+h2{color:#7ec8e3;margin-top:30px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th{background:#1c2d42;color:#f0c05a;padding:8px;border:1px solid #3a5a7a;cursor:pointer;position:relative;user-select:none}
+th:hover{background:#243b54}
+th.filterable::after{content:" ▾";font-size:10px;opacity:0.7}
+td{padding:6px 8px;border:1px solid #2a4058;vertical-align:top;white-space:normal;word-break:break-word;overflow-wrap:anywhere}
+tr:nth-child(even){background:#162230}
+.note{background:#1a2a3a;padding:15px;border-radius:8px;margin:15px 0;font-size:13px;line-height:1.8}
+.tag-s{color:#5dbe8a}.tag-m{color:#5fa8d3}.tag-l{color:#b388e8}.tag-xl{color:#e85d75}
+.grp{color:#7ec8e3;font-weight:bold}
+.filter-dropdown{position:absolute;top:100%;left:0;background:#1c2d42;border:1px solid #3a5a7a;padding:10px;z-index:100;max-height:300px;overflow-y:auto;min-width:160px;display:none;box-shadow:0 4px 12px rgba(0,0,0,0.5)}
+.filter-dropdown label{display:block;margin:3px 0;font-size:12px;color:#e8dcc7;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filter-dropdown input[type="checkbox"]{margin-right:5px;vertical-align:middle}
+.filter-dropdown .select-all{font-weight:bold;border-bottom:1px solid #3a5a7a;padding-bottom:5px;margin-bottom:5px}
+.filter-active{background:#2a4a6a !important}
+/* 表B/表C 单元格换行显示 */
+#t2 td,#t3 td,#t4 td,#t5 td,#t6 td,#t7 td{white-space:normal;word-break:break-word;line-height:1.75}
+/* 品质标签与提示 */
+.q{display:inline-block;padding:0 5px;border-radius:3px;font-size:11px;font-weight:bold;margin-right:4px;line-height:1.6;vertical-align:baseline}
+.q-gold{background:#4a3a12;color:#f0c05a;border:1px solid #8a6d1f}
+.q-purple{background:#2f2247;color:#c9a7ff;border:1px solid #6d4fa0}
+.q-blue{background:#123247;color:#7ec8e3;border:1px solid #2e6f96}
+.subtle{color:#9fb3c8;font-size:12px;line-height:1.8;margin:6px 0}
+.best{color:#5dbe8a;font-weight:bold}
+.warn{color:#e8a05a}
+h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
+#t4{table-layout:fixed}
+#t4 th:nth-child(1),#t4 td:nth-child(1){width:6%}   /* 品质 */
+#t4 th:nth-child(2),#t4 td:nth-child(2){width:5%}   /* 数量 */
+#t4 th:nth-child(3),#t4 td:nth-child(3){width:45%}  /* 包含鱼种 */
+#t4 th:nth-child(4),#t4 td:nth-child(4){width:44%}  /* 定位与使用建议 */
+</style>
+</head>
+<body>
+<h1>🐟 王者荣耀世界 S2 鱼类图鉴&养鱼攻略-V2.0</h1>
+<p style="text-align:center;color:#999">数据来源：游戏内钓场手册 + Socra实测 | 总计77种（小型26/中型26/大型15/特大10），其中29种需融合<br>本攻略 by Socra</p>
+
+<h2>表A：22个钓场 → 可钓鱼种速查（区域按组）</h2>
+<table id="t1">
+<thead>
+<tr><th>序号</th><th class="filterable" data-col="1">区域</th><th class="filterable" data-col="2">钓场</th><th>可钓鱼种</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>姑射山</td><td>论剑台</td><td>猊齿横公鱼、柳丝鳅、锦葵龙鱼、绀珠石斑鱼、凌光燕鱼、云翔燕鱼</td></tr>
+<tr><td>2</td><td>姑射山</td><td>武练镇</td><td>柳丝鳅、翠鳞石斑鱼、锦葵龙鱼、绀珠石斑鱼、纺月燕鱼</td></tr>
+<tr><td>3</td><td>彩云盆地</td><td>彩云潭</td><td>黎浪灵鱼、潮波灵鱼、金银灵鱼、灵迅鲫、金风鲫、花石鲫</td></tr>
+<tr><td>4</td><td>织梦原野</td><td>丰云野</td><td>枫华斗鱼、纺月燕鱼、香干剪子鱼、白昌剪子鱼</td></tr>
+<tr><td>5</td><td>织梦原野</td><td>织梦湖</td><td>焕尾斗鱼、枫华斗鱼、嫣红斗鱼、香干剪子鱼、白昌剪子鱼 《遮天白鳇、蔽日黑鳇》 </td></tr>
+<tr><td>6</td><td>织梦原野</td><td>织梦湖北</td><td>焕尾斗鱼、嫣红斗鱼、翠璃斗鱼、香干剪子鱼、白昌剪子鱼</td></tr>
+<tr><td>7</td><td>织梦原野</td><td>百草园</td><td>嫣红斗鱼、香干剪子鱼、白昌剪子鱼</td></tr>
+<tr><td>8</td><td>织梦原野</td><td>浮梦集</td><td>愈心灵鱼、遨梦石斑鱼、红宝石鲤、幻幽鲤、柔粉鲤</td></tr>
+<tr><td>9</td><td>织梦原野</td><td>梦语湖</td><td>翩若灵鱼、愈心灵鱼、红宝石鲤、幻幽鲤、柔粉鲤</td></tr>
+<tr><td>10</td><td>织梦原野</td><td>秋水湖</td><td>黛蓝斗鱼、翠璃斗鱼、红宝石鲤、幻幽鲤、柔粉鲤 《寒霜鱼》</td></tr>
+<tr><td>11</td><td>稷下群山</td><td>安虞池</td><td>听灵龙鱼、褐斑龙鱼、清水龙鱼、凌光燕鱼、纺月燕鱼、云翔燕鱼 《遮天白鳇、蔽日黑鳇》</td></tr>
+<tr><td>12</td><td>稷下群山</td><td>青冥潭</td><td>除噩雷鱼、褐斑龙鱼、鎏金龙鱼、凌光燕鱼、纺月燕鱼、云翔燕鱼</td></tr>
+<tr><td>13</td><td>稷下群山</td><td>奇门水榭</td><td>除噩雷鱼、锦葵龙鱼、褐斑龙鱼、凌光燕鱼、纺月燕鱼、云翔燕鱼</td></tr>
+<tr><td>14</td><td>稷下群山</td><td>映星湖</td><td>靛蓝龙鱼、褐斑龙鱼、清水龙鱼、凌光燕鱼、纺月燕鱼、云翔燕鱼</td></tr>
+<tr><td>15</td><td>云落远山</td><td>盼归谷</td><td>荧裳石斑鱼、堇华石斑鱼、蓝玉石斑鱼、披甲石斑鱼、阴阳石斑鱼</td></tr>
+<tr><td>16</td><td>云落远山</td><td>云深营地</td><td>荧裳石斑鱼、堇华石斑鱼、红厚石斑鱼、披甲石斑鱼、阴阳石斑鱼</td></tr>
+<tr><td>17</td><td>云落远山</td><td>云镜湖</td><td>枯荣龙鱼、蓝玉石斑鱼、香干剪子鱼、白昌剪子鱼 《遮天白鳇、蔽日黑鳇》</td></tr>
+<tr><td>18</td><td>云落远山</td><td>霜云镇</td><td>沧驳龙鱼、红厚石斑鱼、香干剪子鱼、白昌剪子鱼</td></tr>
+<tr><td>19</td><td>云落远山</td><td>眠龙泽</td><td>褐斑龙鱼、绀珠石斑鱼、红厚石斑鱼、披甲石斑鱼、阴阳石斑鱼</td></tr>
+<tr><td>20</td><td>春溪漫滩</td><td>珠玑湖</td><td>碧玺灵鱼、梦溪灵鱼、辉彤灵鱼、灵迅鲫、金风鲫、花石鲫 《遮天白鳇、蔽日黑鳇》</td></tr>
+<tr><td>21</td><td>春溪漫滩</td><td>临春洲</td><td>黎浪灵鱼、潮波灵鱼、金银灵鱼、黄落花鱼、红泥花鱼</td></tr>
+<tr><td>22</td><td>春溪漫滩</td><td>百鸣港</td><td>黎浪灵鱼、金银灵鱼、黄落花鱼、红泥花鱼</td></tr>
+</tbody>
+</table>
+
+<h2>表B：按体型分类（含野生/融合标注）</h2>
+<table id="t2">
+<thead>
+<tr><th class="filterable" data-col="0">体型</th><th>种类数</th><th>已确认鱼种</th><th>获取方式</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="tag-s">小型</td>
+<td>26</td>
+<td>
+<span class="grp">神仙鱼（灵鱼）</span>：潮波灵鱼、黎浪灵鱼、金银灵鱼、碧玺灵鱼、梦溪灵鱼、辉彤灵鱼、翩若灵鱼、愈心灵鱼<br>
+<span class="grp">斗鱼</span>：嫣红斗鱼、枫华斗鱼、焕尾斗鱼、黛蓝斗鱼、翠璃斗鱼<br>
+<span class="grp">鲳鱼</span>：香干剪子鱼、白昌剪子鱼<br>
+<span class="grp">鲤鱼</span>：红宝石鲤、幻幽鲤、柔粉鲤<br>
+<span class="grp">小丑鱼</span>：黄落花鱼、红泥花鱼<br>
+<span class="grp">鳅鱼</span>：柳丝鳅<br>
+<span class="grp">变异</span>：不同斗鱼=1、不同神仙鱼(灵鱼)=1、石斑鱼+斗鱼=1、神仙鱼(灵鱼)+斗鱼=1、横公鱼+斗鱼=1
+</td>
+<td>野外钓取为主</td>
+</tr>
+<tr>
+<td class="tag-m">中型</td>
+<td>26</td>
+<td>
+<span class="grp">七彩雷龙</span>：枯荣龙鱼、沧驳龙鱼、清水龙鱼、除噩雷鱼<br>
+<span class="grp">石斑鱼</span>：绀珠石斑鱼、翠鳞石斑鱼(S2)、堇华石斑鱼、蓝玉石斑鱼、遨梦石斑鱼、红厚石斑鱼、披甲石斑鱼、阴阳石斑鱼、荧裳石斑鱼<br>
+<span class="grp">燕鱼</span>：凌光燕鱼、云翔燕鱼、纺月燕鱼<br>
+<span class="grp">鲫鱼</span>：灵迅鲫、金风鲫、花石鲫<br>
+<span class="grp">变异</span>：不同石斑鱼=1、不同七彩雷龙=1、七彩雷龙+斗鱼=1、七彩雷龙+石斑鱼=1、神仙鱼(灵鱼)+石斑鱼=1、神仙鱼(灵鱼)+七彩雷龙=1、横公鱼+七彩雷龙=1
+</td>
+<td>野外钓取为主<br>部分需融合</td>
+</tr>
+<tr>
+<td class="tag-l">大型</td>
+<td>15</td>
+<td>
+<span class="grp">龙鱼</span>：听灵龙鱼、褐斑龙鱼、锦葵龙鱼、靛蓝龙鱼、鎏金龙鱼<br>
+<span class="grp">横公鱼</span>：猊齿横公鱼<br>
+<span class="grp">变异</span>：不同龙鱼=1、不同横公鱼=1、龙鱼+斗鱼=1、石斑鱼+龙鱼=1、龙鱼+七彩雷龙鱼=1、神仙鱼(灵鱼)+龙鱼=1、石斑鱼+横公鱼=1、神仙鱼(灵鱼)+横公鱼=1、龙鱼+横公鱼=1
+</td>
+<td>野外钓取为主<br>部分需融合</td>
+</tr>
+<tr>
+<td class="tag-xl">特大型</td>
+<td>10</td>
+<td>
+<span class="grp">鳇鱼</span>：遮天白鳇、蔽日黑鳇<br>
+<span class="grp">变异</span>：不同白鳇=1、不同黑鳇=1、鳇鱼+斗鱼=1、鳇鱼+石斑鱼=1、鳇鱼+七彩雷龙鱼=1、神仙鱼(灵鱼)+鳇鱼=1、鳇鱼+横公鱼=1、龙鱼+鳇鱼=1
+</td>
+<td>白/黑鳇：周六日20–22点钓场限量<br>其余9种基本为融合产出</td>
+</tr>
+</tbody>
+</table>
+
+<h2>表C：按种类分类（含鱼种按品质分行 · 蓝/金已标注，其余紫）</h2>
+<table id="t3">
+<thead>
+<tr><th class="filterable" data-col="0">种类</th><th>数量</th><th>包含鱼种（按品质分行）</th><th>获取方式</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>神仙鱼(灵鱼）</td>
+<td>8</td>
+<td><span class="q q-purple">紫 8</span><br>潮波灵鱼、黎浪灵鱼、金银灵鱼、碧玺灵鱼、梦溪灵鱼、辉彤灵鱼、翩若灵鱼、愈心灵鱼</td>
+<td>
+<span class="grp">彩云盆地</span>：彩云潭<br>
+<span class="grp">织梦原野</span>：浮梦集、梦语湖<br>
+<span class="grp">春溪漫滩</span>：临春洲、百鸣港、珠玑湖
+</td>
+</tr>
+<tr>
+<td>斗鱼</td>
+<td>5</td>
+<td><span class="q q-purple">紫 5</span>嫣红斗鱼、枫华斗鱼、焕尾斗鱼、黛蓝斗鱼、翠璃斗鱼</td>
+<td><span class="grp">织梦原野</span>：丰云野、织梦湖、织梦湖北、百草园、秋水湖</td>
+</tr>
+<tr>
+<td>龙鱼</td>
+<td>5</td>
+<td><span class="q q-purple">紫 5</span><br>听灵龙鱼、褐斑龙鱼、锦葵龙鱼、靛蓝龙鱼、鎏金龙鱼</td>
+<td>
+<span class="grp">姑射山</span>：论剑台、武练镇<br>
+<span class="grp">稷下群山</span>：安虞池、青冥潭、奇门水榭、映星湖<br>
+<span class="grp">云落远山</span>：眠龙泽
+</td>
+</tr>
+<tr>
+<td>七彩雷龙</td>
+<td>4</td>
+<td><span class="q q-purple">紫 4</span><br>枯荣龙鱼、沧驳龙鱼、清水龙鱼、除噩雷鱼</td>
+<td>
+<span class="grp">稷下群山</span>：安虞池、青冥潭、奇门水榭、映星湖<br>
+<span class="grp">云落远山</span>：云镜湖、霜云镇
+</td>
+</tr>
+<tr>
+<td>石斑鱼</td>
+<td>9</td>
+<td>
+<span class="q q-purple">紫 4</span>：绀珠石斑鱼、堇华石斑鱼、遨梦石斑鱼、荧裳石斑鱼<br>
+<span class="q q-blue">蓝 5</span>：翠鳞石斑鱼(S2)、红厚石斑鱼、披甲石斑鱼、阴阳石斑鱼、蓝玉石斑鱼
+</td>
+<td>
+<span class="grp">姑射山</span>：论剑台、武练镇<br>
+<span class="grp">织梦原野</span>：浮梦集<br>
+<span class="grp">云落远山</span>：盼归谷、云深营地、云镜湖、霜云镇、眠龙泽
+</td>
+</tr>
+<tr>
+<td>燕鱼</td>
+<td>3</td>
+<td><span class="q q-blue">蓝 3</span><br>凌光燕鱼、云翔燕鱼、纺月燕鱼</td>
+<td>
+<span class="grp">姑射山</span>：论剑台、武练镇<br>
+<span class="grp">织梦原野</span>：丰云野<br>
+<span class="grp">稷下群山</span>：安虞池、青冥潭、奇门水榭、映星湖
+</td>
+</tr>
+<tr>
+<td>鲫鱼</td>
+<td>3</td>
+<td><span class="q q-blue">蓝 3</span><br>灵迅鲫、金风鲫、花石鲫</td>
+<td>
+<span class="grp">彩云盆地</span>：彩云潭<br>
+<span class="grp">春溪漫滩</span>：珠玑湖
+</td>
+</tr>
+<tr>
+<td>鲳鱼</td>
+<td>2</td>
+<td><span class="q q-blue">蓝 2</span><br>香干剪子鱼、白昌剪子鱼</td>
+<td>
+<span class="grp">织梦原野</span>：丰云野、织梦湖、织梦湖北、百草园<br>
+<span class="grp">云落远山</span>：云镜湖、霜云镇
+</td>
+</tr>
+<tr>
+<td>鲤鱼</td>
+<td>3</td>
+<td><span class="q q-blue">蓝 3</span>红宝石鲤、幻幽鲤、柔粉鲤</td>
+<td><span class="grp">织梦原野</span>：浮梦集、梦语湖、秋水湖</td>
+</tr>
+<tr>
+<td>小丑鱼</td>
+<td>2</td>
+<td><span class="q q-blue">蓝 2</span>：黄落花鱼、红泥花鱼</td>
+<td><span class="grp">春溪漫滩</span>：临春洲、百鸣港</td>
+</tr>
+<tr>
+<td>鳇鱼</td>
+<td>2</td>
+<td><span class="q q-gold">金 2</span><br>遮天白鳇、蔽日黑鳇</td>
+<td>
+<span class="grp">织梦原野</span>：织梦湖<br>
+<span class="grp">稷下群山</span>：安虞池<br>
+<span class="grp">云落远山</span>：云镜湖<br>
+<span class="grp">春溪漫滩</span>：珠玑湖<br>
+（表A以《》标出，周六日20–22点限量）
+</td>
+</tr>
+<tr>
+<td>鳅鱼</td>
+<td>1</td>
+<td><span class="q q-blue">蓝 1</span>柳丝鳅</td>
+<td><span class="grp">姑射山</span>：论剑台、武练镇</td>
+</tr>
+<tr>
+<td>横公鱼</td>
+<td>1</td>
+<td><span class="q q-purple">紫 1</span>猊齿横公鱼</td>
+<td><span class="grp">姑射山</span>：论剑台</td>
+</tr>
+<tr>
+<td>寒霜鱼</td>
+<td>1</td>
+<td><span class="q q-purple">紫 1</span>寒霜鱼</td>
+<td><span class="grp">织梦原野</span>：秋水湖（表A以《》标出）</td>
+</tr>
+</tbody>
+</table>
+
+<h2>表D：按品质分类（金 / 紫 / 蓝）</h2>
+<p class="subtle">品质口径：金色仅遮天白鳇、蔽日黑鳇；蓝色见下方名单；其余均归紫色。表C野生49种中：金2 / 蓝19 / 紫28；另29条融合变异按“其余均为紫色”口径归紫（具体名称与归属以游戏内图谱/渔获预览为准）。</p>
+<table id="t4">
+<thead>
+<tr><th class="filterable" data-col="0">品质</th><th>数量</th><th>包含鱼种（按种类分行）</th><th>定位与使用建议</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="q q-gold">金色</span></td>
+<td>2</td>
+<td><span class="grp">鳇鱼</span>：遮天白鳇、蔽日黑鳇</td>
+<td>周六日20–22点钓场限量，成本最高。“6+2”的金色位要求<b>同种金鳇×2</b>（2白鳇 或 2黑鳇）；除鳇系配方必需外，不拿去当增幅材料。培养次数未在规则中给出，本页按<b>可跨炉复用</b>计；若实测也是一次性，则“不同白鳇/不同黑鳇”需另备1白+1黑。</td>
+</tr>
+<tr>
+<td><span class="q q-blue">蓝色</span></td>
+<td>19</td>
+<td>
+<span class="grp">石斑鱼（5）</span>：翠鳞石斑鱼(S2)、红厚石斑鱼、披甲石斑鱼、阴阳石斑鱼、蓝玉石斑鱼<br>
+<span class="grp">燕鱼（3）</span>：凌光燕鱼、云翔燕鱼、纺月燕鱼<br>
+<span class="grp">鲫鱼（3）</span>：灵迅鲫、金风鲫、花石鲫<br>
+<span class="grp">鲳鱼（2）</span>：香干剪子鱼、白昌剪子鱼<br>
+<span class="grp">鲤鱼（3）</span>：红宝石鲤、幻幽鲤、柔粉鲤<br>
+<span class="grp">小丑鱼（2）</span>：黄落花鱼、红泥花鱼<br>
+<span class="grp">鳅鱼（1）</span>：柳丝鳅
+</td>
+<td>单条成本最低，但<b>蓝色只能培养1次，用完即消耗</b>。仅<b>石斑鱼5种</b>能参与29条变异规则：适合单炉补位、图鉴或一次性冲生长增益，不能跨炉复用；跨3炉主线改用紫石斑（紫可培养6次）。燕/鲫/鲳/鲤/小丑/鳅不参与任何变异。“6+2”的6条紫与2条紫均不能用蓝鱼充数。</td>
+</tr>
+<tr>
+<td><span class="q q-purple">紫色</span></td>
+<td>野生 28<br>+ 变异 29</td>
+<td>
+<span class="grp">野生紫（28）</span><br>
+灵鱼（8）：潮波灵鱼、黎浪灵鱼、金银灵鱼、碧玺灵鱼、梦溪灵鱼、辉彤灵鱼、翩若灵鱼、愈心灵鱼<br>
+斗鱼（5）：嫣红斗鱼、枫华斗鱼、焕尾斗鱼、黛蓝斗鱼、翠璃斗鱼<br>
+龙鱼（5）：听灵龙鱼、褐斑龙鱼、锦葵龙鱼、靛蓝龙鱼、鎏金龙鱼<br>
+七彩雷龙（4）：枯荣龙鱼、沧驳龙鱼、清水龙鱼、除噩雷鱼<br>
+石斑鱼（4）：绀珠石斑鱼、堇华石斑鱼、遨梦石斑鱼、荧裳石斑鱼<br>
+横公鱼（1）：猊齿横公鱼<br>
+寒霜鱼（1）：寒霜鱼<br>
+<span class="grp">融合变异（29）</span>：题面29条规则产出，按“其余均为紫色”口径归紫；名称以渔获预览为准。
+</td>
+<td>变异与“6+2”的主力，且<b>每条可培养6次、可跨炉复用</b>，是解锁线与量产线的共同资产：6条紫从同一紫色培育分支选（可混鱼种）；2条紫可同分支也可换另一紫色分支，一炉同时吃“6+2”、6条档+30%与多条规则。</td>
+</tr>
+</tbody>
+</table>
+
+<h2>表E：性价比最优培养方案（品质耐久 × 生长增益 × 变异/融合概率）</h2>
+<p class="subtle"><b>设计原则：</b>① <b>品质耐久决定选材</b>：蓝色只能培养1次＝一次性耗材；紫色可培养6次＝可复用资产。所以跨3炉主线改用紫石斑，不再“优先蓝石斑省紫”；金鳇只保留鳇系刚需（按可复用计）。② <b>生长效率与产鱼同炉</b>：融合鱼要在产出那炉吃到足够生长增益才易长够重“变大”，而单炉生长上限正是 6紫+2（主分支+30%、副分支+5%，合计+35%），还同时触发6+2（变异+5%、融合+5%）。③ <b>解锁与量产分工</b>：3炉是覆盖29条规则的理论下限（2炉容量不够），解锁走3炉骨架；变大/冲概率/补规则走表E-2的6+2量产炉。④ 3炉解锁靠“2+2+2”结构白拿+15%/炉，合计+40%分支生长；6+2会塞满8格丢掉跨族覆盖，不放进解锁骨架。⑤ 成本按<b>去重后的亲本个体</b>计，不按炉次重复计数。</p>
+<table id="t5">
+<thead>
+<tr><th>炉次</th><th>8条配置（按品质标注）</th><th>本炉激活增益</th><th>新解锁规则（累计29条）</th><th>野钓投入</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><b>第1炉</b><br><span class="best">跨族打底</span></td>
+<td>
+<span class="q q-purple">紫 7</span>嫣红斗鱼、枫华斗鱼（斗2异种）；潮波灵鱼、黎浪灵鱼（灵2异种）；猊齿横公鱼<br>
+<span class="q q-purple">紫 2</span>绀珠石斑鱼、堇华石斑鱼（两种紫石斑，可复用）<br>
+<span class="q q-gold">金 1</span>遮天白鳇
+</td>
+<td>斗鱼2：+5%<br>灵鱼2：+5%<br>石斑鱼2：+5%<br><b>本炉 +15%</b></td>
+<td><b>13条</b>：不同斗鱼、不同灵鱼、不同石斑鱼；斗灵、斗斑、斗横、斗鳇、灵斑、灵横、灵鳇、斑横、斑鳇、横鳇<br><i>附产：新横公鱼、新白鳇</i></td>
+<td>紫7 + 金1<br>（8条，全部新钓；每条紫余5次）</td>
+</tr>
+<tr>
+<td><b>第2炉</b><br><span class="best">中大型补链</span></td>
+<td>
+<span class="q q-purple">紫 7</span>枯荣龙鱼、沧驳龙鱼（雷2异种）；听灵龙鱼、褐斑龙鱼（龙2异种）；猊齿横公鱼＋第1炉新横公鱼（横2异种）；绀珠石斑鱼（复用第1炉）<br>
+<span class="q q-gold">金 1</span>蔽日黑鳇
+</td>
+<td>七彩雷龙2：+5%<br>龙鱼2：+5%<br>横公鱼2：+5%<br><b>本炉 +15%</b></td>
+<td><b>10条</b>：不同七彩雷龙、不同龙鱼、不同横公鱼；雷龙、雷横、雷斑、雷鳇、龙横、龙斑、龙鳇<br><i>附产：新黑鳇</i></td>
+<td>紫7（复用绀珠、猊齿2条）<br>+ 金1（新钓黑鳇）<br>+ 复用第1炉新横1<br>（8条）</td>
+</tr>
+<tr>
+<td><b>第3炉</b><br><span class="best">鳇系收尾</span></td>
+<td>
+<span class="q q-purple">紫 6</span>焕尾斗鱼、金银灵鱼、清水龙鱼、锦葵龙鱼（各1）；第1炉新白鳇、第2炉新黑鳇<br>
+<span class="q q-gold">金 2</span>遮天白鳇（复用第1炉）、蔽日黑鳇（复用第2炉）
+</td>
+<td>白鳇2：+5%<br>黑鳇2：+5%<br><b>本炉 +10%</b><br><span class="warn">（白/黑鳇若合并按鳇鱼分支计，4条为+15%）</span></td>
+<td><b>6条</b>：不同白鳇、不同黑鳇；雷斗、龙斗、雷灵、龙灵</td>
+<td>紫6（4条新钓+2条前序产出）<br>+ 金2（复用，不新钓）<br>（8条）</td>
+</tr>
+</tbody>
+</table>
+<p class="subtle"><b>解锁线总账：</b>3炉共24格，野钓去重亲本仅 <b>紫15 + 金2 = 17条</b>：紫15＝斗3（嫣红、枫华、焕尾）+灵3（潮波、黎浪、金银）+斑紫2（绀珠、堇华）+雷3（枯荣、沧驳、清水）+龙3（听灵、褐斑、锦葵）+横1（猊齿）；金2＝遮天白鳇、蔽日黑鳇。另3条（新横公鱼、新白鳇、新黑鳇）由前序变异产出补位，不另钓。紫色每条可用6次，3炉后单条最多只用2次、<b>至少还剩4次</b>，可直接并入表E-2的6+2量产组继续复用；金鳇按可复用计，若一次性则第3炉需另备1白+1黑。解锁线共激活 <b>+40%</b> 分支生长效率，但不吃6+2——概率与“变大”交给量产线。</p>
+
+<h3>表E-2：6+2 高增益量产炉模板（生长+概率一体，变大/补刷通用）</h3>
+<p class="subtle"><b>为什么它是量产主力：</b>6条紫（主分支）给 <b>+30% 生长</b>，2条紫/金（副分支）给 <b>+5% 生长</b>，单炉合计 <b>+35%（单炉上限）</b>；同时满足“6条紫色同品种+2条紫色/金色同品种”，再拿 <b>变异概率+5%、融合概率+5%</b>。也就是说，想让融合鱼长够重“变大”并提高产出概率，认准 6+2 炉，而不是只拿它补漏。<br><b>耐久用法：</b>8条亲本全用紫（或2条金），不用蓝；每条紫可上炉6次，解锁用过的紫剩余次数可直接复用。同一模板可连跑“组内已用次数最多那条的剩余次数”轮；主分支按你想养重的鱼种选（做重龙鱼选A、重灵鱼选B、重石斑选C、冲鳇系选D）。</p>
+<table id="t6">
+<thead>
+<tr><th>模板</th><th>8条配置</th><th>激活增益</th><th>可触发规则（吃+5%变异/+5%融合加成）</th><th>成本与适用</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><b>A. 紫·龙斗型</b><br><span class="best">做重龙鱼首选</span></td>
+<td><span class="q q-purple">紫 6</span>紫色龙鱼6条（混≥2种：听灵×2、褐斑×2、锦葵、靛蓝）<br><span class="q q-purple">紫 2</span>斗鱼2条：嫣红斗鱼、枫华斗鱼</td>
+<td>龙鱼6：+30%<br>斗鱼2：+5%<br>6+2：变异+5%、融合+5%</td>
+<td>不同龙鱼、不同斗鱼、龙鱼+斗鱼（一炉3条规则同时吃概率加成，主分支+30%生长也最高）</td>
+<td>8紫0金；紫可复用6次。解锁用过的听灵/褐斑/锦葵/嫣红/枫华可并入，单组可连跑约5轮</td>
+</tr>
+<tr>
+<td>B. 紫·灵斗型</td>
+<td><span class="q q-purple">紫 6</span>紫色灵鱼6条（混≥2种：潮波×2、黎浪×2、金银、碧玺）<br><span class="q q-purple">紫 2</span>斗鱼2条：嫣红斗鱼、枫华斗鱼</td>
+<td>灵鱼6：+30%<br>斗鱼2：+5%<br>6+2：变异+5%、融合+5%</td>
+<td>不同灵鱼、不同斗鱼、神仙鱼(灵鱼)+斗鱼</td>
+<td>8紫0金；灵鱼钓点多、补组容易，适合做重灵鱼/长期刷概率</td>
+</tr>
+<tr>
+<td>C. 紫·斑斗型</td>
+<td><span class="q q-purple">紫 6</span>紫色石斑6条（紫4种组合：绀珠×2、堇华×2、遨梦、荧裳，含≥2种）<br><span class="q q-purple">紫 2</span>斗鱼2条：嫣红斗鱼、枫华斗鱼</td>
+<td>石斑鱼6：+30%<br>斗鱼2：+5%<br>6+2：变异+5%、融合+5%</td>
+<td>不同石斑鱼、不同斗鱼、石斑鱼+斗鱼</td>
+<td>8紫0金；紫石斑仅4种，蓝石斑1次即耗且不能充6紫/2紫位；解锁用过的绀珠/堇华可复用约4轮</td>
+</tr>
+<tr>
+<td><b>D. 金·鳇向型</b><br><span class="warn">耗金慎用</span></td>
+<td><span class="q q-purple">紫 6</span>任意紫色龙鱼6条（混≥2种）<br><span class="q q-gold">金 2</span>同种金鳇×2：遮天白鳇×2 或 蔽日黑鳇×2</td>
+<td>龙鱼6：+30%<br>鳇鱼2：+5%<br>6+2：变异+5%、融合+5%</td>
+<td>不同龙鱼、龙鱼+鳇鱼（常见组合：6龙鱼+2黑鳇）</td>
+<td>2金+6紫；只在冲鳇系融合/把龙鱼养重且金鳇富余时用，金按一次性则成本翻倍</td>
+</tr>
+</tbody>
+</table>
+<p class="subtle"><b>增益与选材总则：</b>① <b>单炉增益天花板是6+2</b>：主分支6条+30%、副分支2条+5%（合计+35%生长）并附带变异+5%、融合+5%，因此“把融合鱼养够重变大、冲融合概率”就用表E-2的6+2炉量产，不再只当补刷；② <b>解锁线不吃6+2</b>：3炉骨架靠2+2+2每炉白拿+15%、合计+40%，硬塞6条会挤掉跨族覆盖；③ <b>耐久决定选材</b>：紫6次可复用是主力和量产资产；蓝1次即耗只做单炉补位/图鉴；金只给鳇系刚需；④ 6+2 的6条与2条均为同培育分支紫（D为2条同种金）；蓝不能充紫位；⑤ 档位是阈值跃升（2→4→6追加5%/10%/15%），凑2条吃低保、冲6条吃满30%，4条档最尴尬（比2+2只多5%生长）；⑥ “同品种”按游戏内培育分支计数；若实测按具体鱼种，则6条改为同一鱼种重复，只保留对应跨分支规则。</p>
+
+<h3>表E-3：品质 × 培养次数 × 方案角色</h3>
+<table id="t7">
+<thead>
+<tr><th>品质</th><th>单条可培养次数</th><th>方案中的角色</th><th>使用约束</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="q q-gold">金色</span></td>
+<td>规则未给出<br>（本页按可复用计）</td>
+<td>仅鳇系亲本；两条金同种可充当6+2的“2”位（模板D）</td>
+<td>不用于普通增幅；若实测只能培养1次，需额外备1白+1黑才能做“不同白鳇/不同黑鳇”</td>
+</tr>
+<tr>
+<td><span class="q q-purple">紫色</span></td>
+<td><b>6次</b></td>
+<td>解锁线+量产线双重主力：可跨炉复用；也是6+2的6紫与2紫唯一来源</td>
+<td>解锁3炉后每条至少余4次；6+2量产组按组内已用次数最多那条计算可连跑轮数</td>
+</tr>
+<tr>
+<td><span class="q q-blue">蓝色</span></td>
+<td><b>1次</b>（用完即消耗）</td>
+<td>一次性耗材：单炉补石斑位、图鉴、冲一炉生长收益</td>
+<td>不能跨炉复用，不能充6+2的紫位；跨3炉主线已改用紫石斑</td>
+</tr>
+</tbody>
+</table>
+
+<div class="note">
+🔀 <b>已知融合线索：</b><br>
+• 斗鱼系（嫣红+枫华+焕尾）→ 冰火斗鱼等异种变异<br>
+• 龙鱼系（听灵+褐斑+鎏金）同箱 → 激活“龙鱼培育”增益，提高变异/融合概率<br>
+• 白鳇+黑鳇 → 双色混种<br>
+• 养殖箱6级解锁“变异融合增益”，共29条变异规则，具体鱼名以游戏内渔获预览/鱼类图谱为准<br><br>
+🎛️ <b>培育增益规则：</b><br>
+• <b>任一类鱼增益（2/4/6）</b>：同类鱼 2 条——生长效率+5%；4 条——生长效率+15%；6 条——生长效率+30%。<br>
+• <b>变异融合增益（6+2）</b>：<br>
+&nbsp;&nbsp;1）6条紫色同品种 + 2条紫色同品种：变异概率+5%，融合概率+5%；<br>
+&nbsp;&nbsp;2）6条紫色同品种 + 2条金色同品种：变异概率+5%，融合概率+5%。<br>
+• <b>金色</b>：遮天白鳇、蔽日黑鳇（2条金色须为同种×2：2白鳇 或 2黑鳇）。<br>
+• <b>蓝色</b>：鳅鱼：柳丝鳅；石斑鱼：翠鳞石斑鱼(S2)、红厚石斑鱼、披甲石斑鱼、阴阳石斑鱼、蓝玉石斑鱼；燕鱼：凌光燕鱼、云翔燕鱼、纺月燕鱼；鲫鱼：灵迅鲫、金风鲫、花石鲫；鲳鱼：香干剪子鱼、白昌剪子鱼；鲤鱼：红宝石鲤、幻幽鲤、柔粉鲤；小丑鱼：黄落花鱼、红泥花鱼。<br>
+• <b>其余均为紫色</b>（表C野生紫28种；29条融合变异产出按“其余均为紫色”口径记紫）。<br>
+• <b>培养次数（耐久）</b>：<b>蓝色品质只能培养1次即消耗；紫色品质可培养6次</b>（可跨炉复用）；金色次数规则未给出，本页按可复用计，若也为一次性则鳇系金需另备。<br>
+• <b>生长效率与“变大”</b>：融合鱼需在产出同一炉吃到足够生长效率才易长够重“变大”。单炉生长上限是6+2配置：主分支6条+30%、副分支2条+5%，合计+35%；该配置同时给变异+5%、融合+5%，所以“变大+冲概率”都走6+2量产炉。<br>
+• <b>口径说明：</b>“同品种”按游戏内培育分支计数（如6条任意紫色龙鱼即可点亮“龙鱼培育”与6+2，参考常见演示“6条龙鱼+2条黑鳇”）；若实测按具体鱼种计数，以培育界面“本次培育增益/渔获预览”高亮为准，届时把“6紫”改为同一紫色鱼种重复，只保留对应跨族配对规则。<br><br>
+📌 <b>表C说明：</b>品质按“金/蓝名单，其余紫”标注，石斑鱼行内按“紫4/蓝5”分行；荧裳石斑鱼与表A/B的萤裳为同一鱼种在不同资料中的用字差异，以游戏内文本为准。<br>
+🗺️ <b>表C获取方式：</b>均由表A各钓场可钓鱼种反查汇总，按区域分组列出；《》内鱼种为限量/特殊出现，已单独标注。<br>
+💡 <b>性价比结论：</b>解锁线3炉拿满29条规则，野钓去重仅 <b>紫15+金2=17条</b>（另3条由前序变异产出补位），合计+40%生长；量产线认准 <b>6+2炉</b>（单炉+35%生长且变异/融合各+5%），用紫亲本复用（每条≤6次，解锁后仍余≥4次）轮换，蓝只做一次性补位，金鳇只给鳇系刚需。
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  let activeDropdown = null;
+
+  document.querySelectorAll('th.filterable').forEach(th => {
+    th.addEventListener('click', function(e) {
+      e.stopPropagation();
+      if (activeDropdown && activeDropdown.th !== this) {
+        activeDropdown.element.style.display = 'none';
+        activeDropdown.th.classList.remove('filter-active');
+      }
+      if (activeDropdown && activeDropdown.th === this) {
+        activeDropdown.element.style.display = 'none';
+        activeDropdown.th.classList.remove('filter-active');
+        activeDropdown = null;
+        return;
+      }
+
+      const colIndex = parseInt(this.getAttribute('data-col'));
+      const table = this.closest('table');
+      const tbody = table.querySelector('tbody');
+      const rows = tbody.querySelectorAll('tr');
+
+      let values = new Set();
+      rows.forEach(row => {
+        const cell = row.cells[colIndex];
+        if (cell) values.add(cell.innerText.trim());
+      });
+      let uniqueValues = Array.from(values).sort();
+
+      let dropdown = document.createElement('div');
+      dropdown.className = 'filter-dropdown';
+
+      let allLabel = document.createElement('label');
+      allLabel.className = 'select-all';
+      let allCb = document.createElement('input');
+      allCb.type = 'checkbox';
+      allCb.checked = true;
+      allLabel.appendChild(allCb);
+      allLabel.appendChild(document.createTextNode(' 全选（空=显示全部）'));
+      dropdown.appendChild(allLabel);
+
+      uniqueValues.forEach(val => {
+        let lbl = document.createElement('label');
+        let cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = val;
+        cb.checked = true;
+        lbl.appendChild(cb);
+        let display = val.length > 18 ? val.substring(0,18)+'…' : val;
+        lbl.appendChild(document.createTextNode(' '+display));
+        lbl.title = val;
+        dropdown.appendChild(lbl);
+      });
+
+      this.appendChild(dropdown);
+      dropdown.style.display = 'block';
+      this.classList.add('filter-active');
+      activeDropdown = { th: this, element: dropdown };
+
+      function doFilter() {
+        const checks = dropdown.querySelectorAll('input[type="checkbox"]:not(.select-all)');
+        let selected = [];
+        checks.forEach(c => { if (c.checked) selected.push(c.value); });
+        rows.forEach(row => {
+          const cell = row.cells[colIndex];
+          if (!cell) return;
+          if (selected.length === 0 || selected.includes(cell.innerText.trim())) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+        allCb.checked = selected.length === uniqueValues.length;
+      }
+
+      allCb.addEventListener('change', function() {
+        dropdown.querySelectorAll('input[type="checkbox"]:not(.select-all)').forEach(c => c.checked = allCb.checked);
+        doFilter();
+      });
+      dropdown.querySelectorAll('input[type="checkbox"]:not(.select-all)').forEach(c => {
+        c.addEventListener('change', doFilter);
+      });
+    });
+  });
+
+  document.addEventListener('click', function() {
+    if (activeDropdown) {
+      activeDropdown.element.style.display = 'none';
+      activeDropdown.th.classList.remove('filter-active');
+      activeDropdown = null;
+    }
+  });
+});
+</script>
+</body>
+</html>
